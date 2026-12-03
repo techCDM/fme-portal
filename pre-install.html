@@ -385,7 +385,7 @@ body.pdf-export .reference-toggle { display:none !important; }
     <button type="button" class="btn-success" onclick="tempSave()">임시 저장</button>
     <button type="button" class="btn-secondary" onclick="loadTempSave()">임시 저장 불러오기</button>
     <button type="button" class="btn-secondary" onclick="resetForm()">입력 내용 초기화</button>
-    <button type="button" class="btn-reference reference-toggle" id="referenceToggle" onclick="toggleReferenceChecklist()" aria-expanded="false">참고</button>
+    <button type="button" class="btn-reference reference-toggle" id="referenceToggle" onclick="toggleReferenceChecklist()" aria-expanded="false">참고 체크리스트</button>
   </div>
 
   <section class="reference-panel no-print" id="referencePanel" aria-hidden="true">
@@ -748,13 +748,13 @@ async function savePDF() {
 const TEMP_STORAGE_KEY = 'pre_install_checklist_temp_v2';
 const LEGACY_STORAGE_KEY = 'pre_install_checklist_temp';
 const DEFAULT_REFERENCE_ITEMS = [
-  '병원 담당자와 설치 일정 및 작업 가능 시간을 사전에 확인했는가?',
-  '장비 반입 경로와 설치 공간에 장애물이 없는가?',
-  '전원 콘센트·접지 및 차단기 용량이 현장에 적합한가?',
-  '급수 압력·온도 및 독립 급수 라인 확보 여부를 확인했는가?',
-  '배수 높이(0~100cm) 및 독립 자연 배수구 설치 상태를 확인했는가?',
-  '실내 온도·습도 및 환기 조건이 기준에 부합하는가?',
-  '병실 내 호출 벨 및 정전 시 대기 조명 상태를 확인했는가?',
+  '상하차 이송 요청서 작성- 담당 영업직원, 참조: 팀장님',
+  '새거래처 설치일에 투석액, 시트로 배송 확인',
+  'approval 확인 N방 - public - Departments - Logistics - MC_delivery order 파일 내 거래처 sheet 확인',
+  'Setup 파일 넣기 전(from. 수선생님) : 헤파린(rate, stop time, bolus 등), Auto ON, Auto OFF, pre.Na, Bic 값',
+  'TDMS 사용: 투석액 명칭, IP 작업, 셋업 확인',
+  '기기 설명 4.66 버젼 변경 사항 전달하기',
+  '',
   '장비 주변 전자파 기기 또는 간섭 요소가 없는가?',
   '현장 사진 촬영 및 특이사항 기록이 필요한 부분이 있는가?',
   '설치 전 추가 확인 또는 병원 측 협의가 필요한 사항이 있는가?'
