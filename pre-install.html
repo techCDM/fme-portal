@@ -124,6 +124,7 @@ button {
 .btn-secondary { background:#e8edf1; color:#233746; }
 .btn-success { background:#2e7d32; color:#fff; }
 .btn-danger { background:#fff0ef; color:#c62828; border:1px solid #ffc7c2; }
+.btn-confirm-delete { background:#c62828; color:#fff; }
 .signature-box { border:1px solid var(--line); border-radius:8px; padding:14px; margin-top:22px; background:#fbfcfd; }
 .signature-preview {
   min-height:130px; border:1px solid #cbd5dc; border-radius:7px; background:#fff;
@@ -168,9 +169,6 @@ button {
     display:none !important;
   }
 }
-
-
-
 
 /* PDF 출력 기본 설정 */
 @page {
@@ -262,9 +260,6 @@ body.pdf-export .photo-card {
     page-break-inside: avoid;
 }
 
-
-
-
 /* 참고 체크리스트: 화면 전용 */
 .reference-panel {
   display:none;
@@ -283,18 +278,24 @@ body.pdf-export .photo-card {
 .reference-note { color:#697780; font-size:12px; margin:4px 0 12px; }
 .reference-list { display:flex; flex-direction:column; gap:8px; }
 .reference-item {
-  display:grid; grid-template-columns:28px minmax(0,1fr) auto;
+  display:grid; grid-template-columns:minmax(0,1fr) 28px auto;
   gap:8px; align-items:center; padding:9px;
   border:1px solid var(--line); border-radius:8px; background:#fff;
 }
-.reference-item input[type=checkbox] { width:18px; height:18px; accent-color:var(--fmc-blue); }
+.reference-item input[type=checkbox] {
+  width:18px; height:18px; accent-color:var(--fmc-blue);
+  justify-self:center; cursor:pointer; margin:0;
+}
 .reference-item input[type=text] { min-width:0; }
-.reference-item .reference-delete { white-space:nowrap; }
+.reference-actions { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.reference-item .reference-delete,
+.reference-item .reference-confirm,
+.reference-item .reference-cancel { white-space:nowrap; }
 .btn-reference { background:#f5d900; color:#25313a; border:1px solid #e4c900; }
 .btn-reference:hover { background:#ead000; }
 @media(max-width:520px) {
-  .reference-item { grid-template-columns:24px minmax(0,1fr); }
-  .reference-item .reference-delete { grid-column:2; justify-self:start; }
+  .reference-item { grid-template-columns:minmax(0,1fr) 28px; }
+  .reference-actions { grid-column:1 / -1; justify-content:flex-end; }
 }
 @media print {
   .reference-panel, .reference-toggle { display:none !important; }
@@ -522,7 +523,6 @@ function setupCanvas() {
   ctx=canvas.getContext('2d');
   resizeCanvas();
   
-  // 아이폰 사파리 터치 이벤트 완벽 지원
   canvas.addEventListener('pointerdown', handlePointer, {passive: false});
   canvas.addEventListener('pointermove', handlePointer, {passive: false});
   canvas.addEventListener('pointerup', handlePointer, {passive: false});
@@ -556,7 +556,7 @@ function point(e) {
 }
 
 function handlePointer(e) {
-  e.preventDefault(); // 아이폰 스크롤 방지 및 서명 인식 개선
+  e.preventDefault();
   if(e.type==='pointerdown') {
     drawing=true;
     if(canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
@@ -666,9 +666,6 @@ function getPDFFileName() {
   return `Pre-Installation(${hospital}_${dateText}).pdf`;
 }
 
-
-
-
 async function savePDF() {
     setTodayInspectionDate();
 
@@ -688,14 +685,8 @@ async function savePDF() {
 
     const options = {
         margin: [10, 10, 10, 10],
-
         filename: fileName,
-
-        image: {
-            type: 'jpeg',
-            quality: 0.95
-        },
-
+        image: { type: 'jpeg', quality: 0.95 },
         html2canvas: {
             scale: 1.5,
             useCORS: true,
@@ -703,14 +694,11 @@ async function savePDF() {
             logging: false,
             scrollX: 0,
             scrollY: 0,
-
             onclone: function(clonedDoc) {
                 const clonedBody = clonedDoc.body;
-                const clonedContainer =
-                    clonedDoc.getElementById('pdfContainer');
+                const clonedContainer = clonedDoc.getElementById('pdfContainer');
 
                 clonedBody.classList.add('pdf-export');
-
                 clonedBody.style.width = 'auto';
                 clonedBody.style.minWidth = '0';
                 clonedBody.style.margin = '0';
@@ -726,14 +714,12 @@ async function savePDF() {
                 }
             }
         },
-
         jsPDF: {
             unit: 'mm',
             format: 'a4',
             orientation: 'portrait',
             compress: true
         },
-
         pagebreak: {
             mode: ['css', 'legacy'],
             avoid: [
@@ -749,23 +735,13 @@ async function savePDF() {
             .set(options)
             .from(exportTarget)
             .save();
-
     } catch (error) {
         console.error('PDF 오류:', error);
-
-        alert(
-            'PDF 생성 중 오류가 발생했습니다: ' +
-            (error.message || error)
-        );
-
+        alert('PDF 생성 중 오류가 발생했습니다: ' + (error.message || error));
     } finally {
         document.body.classList.remove('pdf-export');
     }
 }
-
-
-
-
 
 // 임시 저장 데이터는 현재 사이트 주소(origin)의 브라우저 저장공간에 보관됩니다.
 // GitHub Pages 주소/사용 브라우저가 바뀌면 기존 저장 데이터와 별개로 취급됩니다.
@@ -774,7 +750,14 @@ const LEGACY_STORAGE_KEY = 'pre_install_checklist_temp';
 const DEFAULT_REFERENCE_ITEMS = [
   '병원 담당자와 설치 일정 및 작업 가능 시간을 사전에 확인했는가?',
   '장비 반입 경로와 설치 공간에 장애물이 없는가?',
-  '설치 전 추가 확인이 필요한 사항이 있는가?'
+  '전원 콘센트·접지 및 차단기 용량이 현장에 적합한가?',
+  '급수 압력·온도 및 독립 급수 라인 확보 여부를 확인했는가?',
+  '배수 높이(0~100cm) 및 독립 자연 배수구 설치 상태를 확인했는가?',
+  '실내 온도·습도 및 환기 조건이 기준에 부합하는가?',
+  '병실 내 호출 벨 및 정전 시 대기 조명 상태를 확인했는가?',
+  '장비 주변 전자파 기기 또는 간섭 요소가 없는가?',
+  '현장 사진 촬영 및 특이사항 기록이 필요한 부분이 있는가?',
+  '설치 전 추가 확인 또는 병원 측 협의가 필요한 사항이 있는가?'
 ];
 
 function toggleReferenceChecklist() {
@@ -790,25 +773,56 @@ function addReferenceItem(value = '', checked = false) {
   const row = document.createElement('div');
   row.className = 'reference-item';
 
-  const checkbox = document.createElement('input');
-  checkbox.type = 'checkbox';
-  checkbox.className = 'reference-check';
-  checkbox.checked = Boolean(checked);
-  checkbox.setAttribute('aria-label', '참고 항목 완료');
-
   const input = document.createElement('input');
   input.type = 'text';
   input.className = 'reference-text';
   input.value = String(value ?? '');
   input.placeholder = '참고할 내용을 입력하세요.';
 
+  const checkbox = document.createElement('input');
+  checkbox.type = 'checkbox';
+  checkbox.className = 'reference-check';
+  checkbox.checked = Boolean(checked);
+  checkbox.setAttribute('aria-label', '참고 항목 완료');
+
+  const actions = document.createElement('div');
+  actions.className = 'reference-actions';
+
   const remove = document.createElement('button');
   remove.type = 'button';
   remove.className = 'btn-danger reference-delete';
   remove.textContent = '삭제';
-  remove.addEventListener('click', () => row.remove());
 
-  row.append(checkbox, input, remove);
+  const confirmBtn = document.createElement('button');
+  confirmBtn.type = 'button';
+  confirmBtn.className = 'btn-confirm-delete reference-confirm';
+  confirmBtn.textContent = '확인';
+  confirmBtn.style.display = 'none';
+
+  const cancelBtn = document.createElement('button');
+  cancelBtn.type = 'button';
+  cancelBtn.className = 'btn-secondary reference-cancel';
+  cancelBtn.textContent = '취소';
+  cancelBtn.style.display = 'none';
+
+  remove.addEventListener('click', () => {
+    remove.style.display = 'none';
+    confirmBtn.style.display = 'inline-block';
+    cancelBtn.style.display = 'inline-block';
+  });
+
+  cancelBtn.addEventListener('click', () => {
+    confirmBtn.style.display = 'none';
+    cancelBtn.style.display = 'none';
+    remove.style.display = 'inline-block';
+  });
+
+  confirmBtn.addEventListener('click', () => {
+    row.remove();
+  });
+
+  actions.append(remove, confirmBtn, cancelBtn);
+  row.append(input, checkbox, actions);
   list.appendChild(row);
   return row;
 }
@@ -877,9 +891,7 @@ function tempSave() {
     const data = collectTempData();
     const serialized = JSON.stringify(data);
 
-    // 저장공간 접근 가능 여부를 먼저 확인하고 저장합니다.
     localStorage.setItem(TEMP_STORAGE_KEY, serialized);
-    // 새 버전 저장이 성공한 뒤에만 이전 키를 정리합니다.
     try { localStorage.removeItem(LEGACY_STORAGE_KEY); } catch (_) {}
 
     alert('임시 저장이 완료되었습니다.\\n참고 체크리스트와 사진·서명 정보도 함께 저장되었습니다.');
@@ -922,7 +934,6 @@ function restorePhotoItems(photos) {
     if (desc) desc.value = photo.desc || '';
   });
 
-  const hasPhotos = Array.isArray(photos) && photos.length > 0;
   document.getElementById('photoArea').style.display =
     document.querySelector('input[name=photoYN]:checked')?.value === 'yes' ? 'block' : 'none';
 }
@@ -1069,7 +1080,6 @@ function resetForm() {
   setTodayInspectionDate();
 }
 
-// DOM이 완전히 로드된 후 안전하게 실행
 document.addEventListener('DOMContentLoaded', () => {
   buildChecklist();
   initializeReferenceChecklist();
