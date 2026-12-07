@@ -393,7 +393,7 @@ body.pdf-export .reference-toggle { display:none !important; }
       <h3>참고 체크리스트</h3>
       <button type="button" class="btn-primary" onclick="addReferenceItem()">＋ 항목 추가</button>
     </div>
-    <p class="reference-note">참고용 항목입니다. 문구를 직접 수정하거나 항목을 추가·삭제할 수 있으며 PDF 출력에는 포함되지 않습니다.</p>
+    <p class="reference-note">참고용 항목입니다. 문구를 직접 수정가능합니다. PDF 출력에는 포함되지 않습니다.</p>
     <div class="reference-list" id="referenceList"></div>
   </section>
 </div>
@@ -894,7 +894,7 @@ function tempSave() {
     localStorage.setItem(TEMP_STORAGE_KEY, serialized);
     try { localStorage.removeItem(LEGACY_STORAGE_KEY); } catch (_) {}
 
-    alert('임시 저장이 완료되었습니다.\\n참고 체크리스트와 사진·서명 정보도 함께 저장되었습니다.');
+    alert('임시 저장이 완료되었습니다.\n참고 체크리스트와 사진·서명 정보도 함께 저장되었습니다.');
   } catch (e) {
     console.error('임시 저장 오류:', e);
     let message = '임시 저장 중 오류가 발생했습니다.';
