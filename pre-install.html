@@ -1049,10 +1049,10 @@ function loadTempSave() {
     panel.setAttribute('aria-hidden', String(!isOpen));
     button.setAttribute('aria-expanded', String(isOpen));
 
-    alert('임시 저장 내용을 불러왔습니다.\\n병원 정보, 체크 결과, 사진, 서명 및 참고 체크리스트가 복원되었습니다.');
+    alert('임시 저장 내용을 불러왔습니다.\n병원 정보, 체크 결과, 사진, 서명 및 참고 체크리스트가 복원되었습니다.');
   } catch (e) {
     console.error('불러오기 오류:', e);
-    alert('저장 데이터를 불러오는 중 오류가 발생했습니다.\\n저장 데이터가 손상되었거나 일부 항목을 복원할 수 없습니다.\\n' + (e.message || e));
+    alert('저장 데이터를 불러오는 중 오류가 발생했습니다.\n저장 데이터가 손상되었거나 일부 항목을 복원할 수 없습니다.\n' + (e.message || e));
   }
 }
 
