@@ -1,24 +1,22 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+
 <link rel="manifest" href="/fme-portal/manifest.json">
 
 <meta name="theme-color" content="#2563eb">
 
-<meta name="apple-mobile-web-app-capable"
-      content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FME Portal">
+<link rel="apple-touch-icon" href="/fme-portal/icon-512.png">
 
-<meta name="apple-mobile-web-app-title"
-      content="FME Portal">
-
-<link rel="apple-touch-icon"
-      href="/fme-portal/icon-512.png">
-    
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>FME Portal</title>
 
 <style>
+
 body{
     font-family: Arial, sans-serif;
     background:#f5f5f5;
@@ -36,11 +34,46 @@ body{
     padding:20px;
 }
 
+/* 섹션 */
+
+.section{
+    margin-bottom:15px;
+}
+
+.section-title{
+    width:100%;
+    padding:18px;
+    font-size:18px;
+    font-weight:bold;
+    background:#0078d4;
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    text-align:left;
+    transition:0.2s;
+}
+
+.section-title:hover{
+    background:#106ebe;
+}
+
+.section-content{
+    display:none;
+    margin-top:10px;
+}
+
+.section-content.active{
+    display:block;
+}
+
+/* 카드 */
+
 .card{
     display:block;
     background:white;
-    margin-bottom:15px;
-    padding:20px;
+    margin-bottom:10px;
+    padding:18px;
     border-radius:10px;
     text-decoration:none;
     color:black;
@@ -50,7 +83,9 @@ body{
 .card:hover{
     background:#f0f8ff;
 }
+
 </style>
+
 </head>
 
 <body>
@@ -61,8 +96,12 @@ body{
 
 <div class="container">
 
+    <!-- 설치 -->
+
     <div class="section">
-        <button class="section-title">📦 설치</button>
+        <button class="section-title">
+            📦 설치
+        </button>
 
         <div class="section-content">
 
@@ -77,8 +116,12 @@ body{
         </div>
     </div>
 
+    <!-- 제품 정보 -->
+
     <div class="section">
-        <button class="section-title">📦 제품 정보</button>
+        <button class="section-title">
+            🩺 제품 정보
+        </button>
 
         <div class="section-content">
 
@@ -89,8 +132,12 @@ body{
         </div>
     </div>
 
+    <!-- 기타 -->
+
     <div class="section">
-        <button class="section-title">📦 기타</button>
+        <button class="section-title">
+            📚 기타
+        </button>
 
         <div class="section-content">
 
@@ -99,18 +146,36 @@ body{
             </a>
 
             <a class="card" href="#">
-                📚 빈란
+                📄 빈란
             </a>
 
         </div>
     </div>
 
 </div>
-    
+
 <script>
+
+// Service Worker 등록
+
 if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/fme-portal/sw.js');
 }
+
+// 아코디언 메뉴
+
+document.querySelectorAll('.section-title').forEach(button => {
+
+    button.addEventListener('click', function() {
+
+        const section = this.nextElementSibling;
+
+        section.classList.toggle('active');
+
+    });
+
+});
+
 </script>
 
 </body>
