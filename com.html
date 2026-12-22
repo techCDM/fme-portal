@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KSA 컴플라이언스 체크리스트</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --navy: #0f2942;
+      --blue: #1a66cc;
+      --blue-light: #e8f1fc;
+      --border: #dce3ec;
+      --text: #1e293b;
+      --muted: #64748b;
+      --warn-bg: #fff7ed;
+      --warn-border: #fdba74;
+      --warn-text: #c2410c;
+      --ok-bg: #f0fdf4;
+      --ok-border: #86efac;
+      --ok-text: #15803d;
+      --danger-bg: #fef2f2;
+      --danger-border: #fca5a5;
+      --danger-text: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy), #1a4b84);
+      color: #fff;
+      padding: 20px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(15, 41, 66, 0.12);
+    }
+
+    header h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* 입력 영역 */
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .input-row input[type="number"] {
+      width: 110px;
+      padding: 10px 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-align: center;
+      border: 1.5px solid var(--blue);
+      border-radius: 10px;
+      color: var(--navy);
+    }
+
+    .input-row span {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      margin: 6px 0 12px;
+      accent-color: var(--blue);
+    }
+
+    .quick-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .quick-btn {
+      flex: 1;
+      min-width: 60px;
+      padding: 7px 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--blue-light);
+      color: var(--blue);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .quick-btn:hover {
+      background: #dbeafe;
+    }
+
+    /* 커피 체크박스 */
+    .coffee-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .coffee-toggle input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    .coffee-toggle label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    /* 결과 그리드 */
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .stat-box.highlight {
+      background: var(--blue-light);
+      border-color: #93c5fd;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .stat-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* 사전 승인 안내 배너 */
+    .approval-banner {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    /* 조건부 체크리스트 */
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 0.88rem;
+    }
+
+    .check-item .item-title {
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+
+    .check-item .item-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border: 1px solid var(--ok-border);
+    }
+
+    .badge-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+
+    .badge-danger {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+    }
+
+    .badge-info {
+      background: var(--blue-light);
+      color: var(--blue);
+      border: 1px solid #bfdbfe;
+    }
+
+    .notice-box {
+      font-size: 0.82rem;
+      color: #475569;
+      background: #f1f5f9;
+      border-radius: 10px;
+      padding: 12px;
+      line-height: 1.55;
+    }
+
+    .notice-box strong {
+      color: var(--navy);
+    }
+
+    @media (max-width: 480px) {
+      .result-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>KSA 컴플라이언스 체크리스트</h1>
+      <p>간호사 인원수 기준 쿠키세트·음료 예산 및 증빙 체크리스트</p>
+    </header>
+
+    <!-- 입력 카드 -->
+    <section class="card">
+      <div class="card-title">1. 현장 참석 인원 입력</div>
+      <div class="input-row">
+        <input type="number" id="nurseCount" min="1" max="50" value="10" />
+        <span>명 (실제 교육 참석 간호사 기준)</span>
+      </div>
+      <input type="range" id="nurseSlider" min="1" max="40" value="10" />
+      <div class="quick-btns">
+        <button type="button" class="quick-btn" onclick="setCount(5)">5명</button>
+        <button type="button" class="quick-btn" onclick="setCount(10)">10명</button>
+        <button type="button" class="quick-btn" onclick="setCount(15)">15명</button>
+        <button type="button" class="quick-btn" onclick="setCount(20)">20명</button>
+        <button type="button" class="quick-btn" onclick="setCount(28)">28명</button>
+        <button type="button" class="quick-btn" onclick="setCount(30)">30명</button>
+      </div>
+
+      <div class="coffee-toggle" onclick="toggleCoffeeLabel(event)">
+        <input type="checkbox" id="includeCoffee" checked />
+        <label for="includeCoffee">커피(음료) 포함하여 제공하기</label>
+      </div>
+    </section>
+
+    <!-- 예산 계산 결과 -->
+    <section class="card">
+      <div class="card-title">2. 예산 계산 결과 (10만원 기준)</div>
+      <div class="result-grid">
+        <div class="stat-box">
+          <div class="stat-label">쿠키세트 수량 (1세트=10명 / 33,000원)</div>
+          <div class="stat-value" id="cookieSets">1세트</div>
+          <div class="stat-sub" id="cookieCost">33,000원 (최대 3세트 99,000원)</div>
+        </div>
+        <div class="stat-box highlight">
+          <div class="stat-label">음료 가능 총 예산</div>
+          <div class="stat-value" id="beverageBudget">67,000원</div>
+          <div class="stat-sub" id="beverageFormula">100,000원 - 33,000원</div>
+        </div>
+        <div class="stat-box highlight">
+          <div class="stat-label">간호사 1인당 음료 금액</div>
+          <div class="stat-value" id="perPersonDrink">6,700원</div>
+          <div class="stat-sub">사전승인 없이 진행할시</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">교육 증빙 사진 최소 인원</div>
+          <div class="stat-value" id="photoCount">4명</div>
+          <div class="stat-sub">10명 4명 / 20명 7명 / 30명 10명</div>
+        </div>
+      </div>
+
+      <!-- 수정된 사전 승인 기준 안내 -->
+      <div class="approval-banner">
+        예산이 10만원 한도에 도달하면 반드시 사전 승인을 받아야 합니다.
+      </div>
+    </section>
+
+    <!-- 조건부 컴플라이언스 체크리스트 -->
+    <section class="card">
+      <div class="card-title">3. 조건부 컴플라이언스 체크리스트</div>
+      <div class="check-list">
+        <div class="check-item">
+          <div>
+            <div class="item-title">방명록 작성 여부</div>
+            <div class="item-desc" id="guestbookDesc">커피 포함 또는 사진에 전체 인원 미노출 시 작성 필요</div>
+          </div>
+          <span class="badge badge-warn" id="guestbookBadge">필요 (O)</span>
+        </div>
+
+        <div class="check-item">
+          <div>
+            <div class="item-title">1인당 총 금액 (10,000원 기준)</div>
+            <div class="item-desc" id="perPersonTotalDesc">쿠키+음료 포함 인당 예상 금액</div>
+          </div>
+          <span class="badge badge-ok" id="perPersonTotalBadge">1만원 이하</span>
+        </div>
+
+        <div class="check-item">
+          <div>
+            <div class="item-title">투고백(8인용) 사용 안내</div>
+            <div class="item-desc" id="togoDesc">참석 인원에 해당하는 수량만 제공 가능</div>
+          </div>
+          <span class="badge badge-info" id="togoBadge">컵이 나오도록 권장</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 컴플라이언스 핵심 기준 요약 -->
+    <section class="card">
+      <div class="card-title">4. 컴플라이언스 확인 사항 요약</div>
+      <div class="notice-box">
+        • 식음료(쿠키·커피·투고백)는 <strong>실제 현장 교육에 참석하신 선생님 인원수</strong>에 맞춰서만 제공해야 합니다.<br />
+        • 식음료를 제공받으신 분들은 <strong>모두 KSA에 참석자 기록</strong>이 남아야 합니다.<br />
+        • 방명록은 <strong>① 인당 금액이 1만원을 초과</strong>하거나, <strong>② 증빙 사진에 전체 인원이 나오지 않는 경우</strong> 반드시 필요합니다.<br />
+        • 증빙 사진 촬영 시 교육자(엔지니어)와 참석 간호사 인원이 함께 나오도록 촬영해 주세요.
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const nurseInput = document.getElementById("nurseCount");
+    const nurseSlider = document.getElementById("nurseSlider");
+    const includeCoffee = document.getElementById("includeCoffee");
+
+    const cookieSetsEl = document.getElementById("cookieSets");
+    const cookieCostEl = document.getElementById("cookieCost");
+    const beverageBudgetEl = document.getElementById("beverageBudget");
+    const beverageFormulaEl = document.getElementById("beverageFormula");
+    const perPersonDrinkEl = document.getElementById("perPersonDrink");
+    const photoCountEl = document.getElementById("photoCount");
+
+    const guestbookBadge = document.getElementById("guestbookBadge");
+    const guestbookDesc = document.getElementById("guestbookDesc");
+    const perPersonTotalBadge = document.getElementById("perPersonTotalBadge");
+    const perPersonTotalDesc = document.getElementById("perPersonTotalDesc");
+    const togoBadge = document.getElementById("togoBadge");
+    const togoDesc = document.getElementById("togoDesc");
+
+    function setCount(val) {
+      nurseInput.value = val;
+      nurseSlider.value = val > 40 ? 40 : val;
+      calculate();
+    }
+
+    function toggleCoffeeLabel(e) {
+      if (e.target.tagName !== "INPUT" && e.target.tagName !== "LABEL") {
+        includeCoffee.checked = !includeCoffee.checked;
+        calculate();
+      }
+    }
+
+    function formatWon(num) {
+      return num.toLocaleString("ko-KR") + "원";
+    }
+
+    function calculate() {
+      let count = parseInt(nurseInput.value, 10);
+      if (isNaN(count) || count < 1) count = 1;
+
+      const MAX_BUDGET = 100000;
+      const COOKIE_PRICE = 33000;
+
+      // 쿠키세트 계산: 10명당 1세트, 최대 3세트(30명 기준 99,000원)
+      let sets = Math.ceil(count / 10);
+      if (sets > 3) sets = 3;
+      const cookieCost = sets * COOKIE_PRICE;
+
+      // 음료 예산 및 1인당 음료 금액 (100원 단위 절사 = 소수점, 10원 단위 제거)
+      const useCoffee = includeCoffee.checked;
+      let drinkBudget = 0;
+      let perPersonDrink = 0;
+
+      if (useCoffee) {
+        drinkBudget = Math.max(0, MAX_BUDGET - cookieCost);
+        perPersonDrink = Math.floor(drinkBudget / count / 100) * 100;
+      }
+
+      // 교육 사진 인원 기준
+      let photoMin = "10명";
+      if (count <= 10) {
+        photoMin = "4명";
+      } else if (count <= 20) {
+        photoMin = "7명";
+      } else {
+        photoMin = "10명";
+      }
+
+      // 화면 업데이트
+      cookieSetsEl.textContent = `${sets}세트`;
+      cookieCostEl.textContent = `${formatWon(cookieCost)} (최대 3세트 99,000원)`;
+
+      if (useCoffee) {
+        beverageBudgetEl.textContent = formatWon(drinkBudget);
+        beverageFormulaEl.textContent = `${formatWon(MAX_BUDGET)} - ${formatWon(cookieCost)}`;
+        perPersonDrinkEl.textContent = formatWon(perPersonDrink);
+      } else {
+        beverageBudgetEl.textContent = "0원";
+        beverageFormulaEl.textContent = "커피 미포함 선택";
+        perPersonDrinkEl.textContent = "0원";
+      }
+
+      photoCountEl.textContent = photoMin;
+
+      // 1인당 총 예상 금액 체크 (10,000원 초과 여부)
+      const totalEstimated = useCoffee ? cookieCost + perPersonDrink * count : cookieCost;
+      const perPersonTotal = Math.floor(totalEstimated / count);
+      perPersonTotalDesc.textContent = `1인당 약 ${formatWon(perPersonTotal)} (총 ${formatWon(totalEstimated)})`;
+
+      const overTenThousand = perPersonTotal > 10000;
+      if (overTenThousand) {
+        perPersonTotalBadge.textContent = "1만원 초과";
+        perPersonTotalBadge.className = "badge badge-danger";
+      } else {
+        perPersonTotalBadge.textContent = "1만원 이하";
+        perPersonTotalBadge.className = "badge badge-ok";
+      }
+
+      // 방명록 조건부 체크 (커피 포함 체크박스 또는 1만원 초과 시 O)
+      if (useCoffee || overTenThousand) {
+        guestbookBadge.textContent = "필요 (O)";
+        guestbookBadge.className = "badge badge-warn";
+        if (overTenThousand) {
+          guestbookDesc.textContent = "1인당 1만원 초과로 방명록 작성이 필요합니다.";
+        } else {
+          guestbookDesc.textContent = "커피 포함 선택 (사진에 전체 인원 미노출 시에도 방명록 필수)";
+        }
+      } else {
+        guestbookBadge.textContent = "조건부";
+        guestbookBadge.className = "badge badge-ok";
+        guestbookDesc.textContent = "사진에 참석자 전체가 나오고 1만원 이하일 경우 생략 가능";
+      }
+
+      // 투고백 안내
+      if (!useCoffee) {
+        togoBadge.textContent = "해당 없음";
+        togoBadge.className = "badge badge-info";
+        togoDesc.textContent = "커피 미포함 선택됨";
+      } else if (count >= 20) {
+        const bags = Math.ceil(count / 8);
+        togoBadge.textContent = `투고백 약 ${bags}개`;
+        togoBadge.className = "badge badge-warn";
+        togoDesc.textContent = `20명 이상 시 8인용 투고백 가능 (컵은 실제 참석자 ${count}명분만 제공)`;
+      } else {
+        togoBadge.textContent = "컵이 나오게 사진";
+        togoBadge.className = "badge badge-info";
+        togoDesc.textContent = `실제 참석자 ${count}명분만 제공`;
+      }
+    }
+
+    nurseInput.addEventListener("input", () => {
+      const v = parseInt(nurseInput.value, 10);
+      if (!isNaN(v)) nurseSlider.value = v > 40 ? 40 : v;
+      calculate();
+    });
+
+    nurseSlider.addEventListener("input", () => {
+      nurseInput.value = nurseSlider.value;
+      calculate();
+    });
+
+    includeCoffee.addEventListener("change", calculate);
+
+    calculate();
+  </script>
+</body>
+</html>
