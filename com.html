@@ -594,11 +594,11 @@
         togoBadge.textContent = "해당 없음";
         togoBadge.className = "badge badge-info";
         togoDesc.textContent = "커피 미포함 선택됨";
-      } else if (count >= 20) {
+      } else if (count >= 8) {
         const bags = Math.ceil(count / 8);
         togoBadge.textContent = `투고백 약 ${bags}개`;
         togoBadge.className = "badge badge-warn";
-        togoDesc.textContent = `20명 이상 시 8인용 투고백 가능 (컵은 실제 참석자 ${count}명분 촬영)`;
+        togoDesc.textContent = `8명 이상 시 8인용 투고백 가능 (컵은 실제 참석자 ${count}명분 촬영)`;
       } else {
         togoBadge.textContent = "컵이 나오게 사진";
         togoBadge.className = "badge badge-info";
