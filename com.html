@@ -80,10 +80,10 @@
       margin-bottom: 12px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    /* 입력 영역 */
     .input-row {
       display: flex;
       align-items: center;
@@ -137,7 +137,6 @@
       background: #dbeafe;
     }
 
-    /* 커피 체크박스 */
     .coffee-toggle {
       display: flex;
       align-items: center;
@@ -164,7 +163,6 @@
       cursor: pointer;
     }
 
-    /* 결과 그리드 */
     .result-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -201,7 +199,6 @@
       margin-top: 2px;
     }
 
-    /* 사전 승인 안내 배너 */
     .approval-banner {
       margin-top: 12px;
       padding: 11px 14px;
@@ -213,7 +210,6 @@
       color: var(--warn-text);
     }
 
-    /* 조건부 체크리스트 */
     .check-list {
       display: flex;
       flex-direction: column;
@@ -288,6 +284,59 @@
       color: var(--navy);
     }
 
+    /* PPT 참고 섹션 스타일 */
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+    }
+
+    .ref-table th,
+    .ref-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .ref-table th {
+      background: #f8fafc;
+      color: var(--navy);
+      width: 34%;
+    }
+
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+
+    .step-list li {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .step-list code {
+      background: #e2e8f0;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--navy);
+    }
+
+    .step-img {
+      width: 100%;
+      margin-top: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
     @media (max-width: 480px) {
       .result-grid {
         grid-template-columns: 1fr;
@@ -351,7 +400,6 @@
         </div>
       </div>
 
-      <!-- 수정된 사전 승인 기준 안내 -->
       <div class="approval-banner">
         예산이 10만원 한도에 도달하면 반드시 사전 승인을 받아야 합니다.
       </div>
@@ -396,6 +444,42 @@
         • 방명록은 <strong>① 인당 금액이 1만원을 초과</strong>하거나, <strong>② 증빙 사진에 전체 인원이 나오지 않는 경우</strong> 반드시 필요합니다.<br />
         • 증빙 사진 촬영 시 교육자(엔지니어)와 참석 간호사 인원이 함께 나오도록 촬영해 주세요.
       </div>
+    </section>
+
+    <!-- PPT 참고용 섹션 -->
+    <section class="card">
+      <div class="card-title">
+        <span>5. TPSI(KSA) 경비 작성 참고 (단일기관 제품설명회)</span>
+        <span class="badge badge-info">PPT 참고</span>
+      </div>
+
+      <table class="ref-table">
+        <tr>
+          <th>항목</th>
+          <th>Expense Type</th>
+        </tr>
+        <tr>
+          <td>단일기관 제품설명회</td>
+          <td><code>TPSI - Relevant Meals - Detailing(Single)</code></td>
+        </tr>
+        <tr>
+          <td>다기관 제품설명회</td>
+          <td><code>TPSI - Relevant Other Expenses - Detailing(Multiple)</code></td>
+        </tr>
+      </table>
+
+      <ul class="step-list">
+        <li><strong>1) Expense Type 선택:</strong> 단일기관 제품설명회 기준 관련 항목으로 생성</li>
+        <li><strong>2) 필수 첨부 서류:</strong> 승인된 <strong>사후기안 문서</strong> + <strong>영수증</strong>(참석자 명단 확인 필요)</li>
+        <li>
+          <strong>3) 비즈니스 목적 기재:</strong> <code>KSA#기안문서번호_AA병원</code> 양식 필수(예: <code>KSA#241205_AA병원</code>)
+          <img src="./1.png" alt="비즈니스 목적 기재 및 사후기안 문서 참고" class="step-img" />
+        </li>
+        <li>
+          <strong>4) 참석자 추가 (단일기관):</strong> 본인 포함 <strong>2명 이상</strong> 및 <strong>HCP</strong> 포함 필수 → 참석자 검색에서 <code>프레</code> 검색 후 dummy HCP <strong>김 프레</strong>(DOCTOR) 추가(본인 1명 + 김 프레 1명 저장)
+          <img src="./2.png" alt="참석자 검색 및 dummy HCP 김 프레 추가 참고" class="step-img" />
+        </li>
+      </ul>
     </section>
   </div>
 
@@ -442,12 +526,10 @@
       const MAX_BUDGET = 100000;
       const COOKIE_PRICE = 33000;
 
-      // 쿠키세트 계산: 10명당 1세트, 최대 3세트(30명 기준 99,000원)
       let sets = Math.ceil(count / 10);
       if (sets > 3) sets = 3;
       const cookieCost = sets * COOKIE_PRICE;
 
-      // 음료 예산 및 1인당 음료 금액 (100원 단위 절사 = 소수점, 10원 단위 제거)
       const useCoffee = includeCoffee.checked;
       let drinkBudget = 0;
       let perPersonDrink = 0;
@@ -457,7 +539,6 @@
         perPersonDrink = Math.floor(drinkBudget / count / 100) * 100;
       }
 
-      // 교육 사진 인원 기준
       let photoMin = "10명";
       if (count <= 10) {
         photoMin = "4명";
@@ -467,7 +548,6 @@
         photoMin = "10명";
       }
 
-      // 화면 업데이트
       cookieSetsEl.textContent = `${sets}세트`;
       cookieCostEl.textContent = `${formatWon(cookieCost)} (최대 3세트 99,000원)`;
 
@@ -483,7 +563,6 @@
 
       photoCountEl.textContent = photoMin;
 
-      // 1인당 총 예상 금액 체크 (10,000원 초과 여부)
       const totalEstimated = useCoffee ? cookieCost + perPersonDrink * count : cookieCost;
       const perPersonTotal = Math.floor(totalEstimated / count);
       perPersonTotalDesc.textContent = `1인당 약 ${formatWon(perPersonTotal)} (총 ${formatWon(totalEstimated)})`;
@@ -497,7 +576,6 @@
         perPersonTotalBadge.className = "badge badge-ok";
       }
 
-      // 방명록 조건부 체크 (커피 포함 체크박스 또는 1만원 초과 시 O)
       if (useCoffee || overTenThousand) {
         guestbookBadge.textContent = "필요 (O)";
         guestbookBadge.className = "badge badge-warn";
@@ -512,7 +590,6 @@
         guestbookDesc.textContent = "사진에 참석자 전체가 나오고 1만원 이하일 경우 생략 가능";
       }
 
-      // 투고백 안내
       if (!useCoffee) {
         togoBadge.textContent = "해당 없음";
         togoBadge.className = "badge badge-info";
